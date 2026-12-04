@@ -31,9 +31,18 @@ async function api(body) {
 }
 await api({ action: 'list' })
 const chunks = [{ type: 'usage', usage: { inputTokens: 2, outputTokens: 3 } }, { type: 'finish', reason: { kind: 'stop' } }]
+const rename = fs.rename
+const ledger = path.join(directory, 'usage-records.json')
+let writesWithFirstRecord = 0
+fs.rename = async (source, target) => {
+  await rename(source, target)
+  if (target === ledger && JSON.parse(await fs.readFile(target, 'utf8')).length === 1) writesWithFirstRecord++
+}
 const observed = []
 for await (const chunk of listeners.get('llm/stream')({ provider: 'fixture', model: 'fixture-model', sessionId: 'synthetic' }, async function* () { yield* chunks })) observed.push(chunk)
+fs.rename = rename
 assert.deepEqual(observed, chunks)
+assert.equal(writesWithFirstRecord, 1)
 const upstreamError = new Error('Expected upstream failure')
 await assert.rejects(async () => {
   for await (const chunk of listeners.get('llm/stream')({ provider: 'fixture', model: 'fixture-model', sessionId: 'synthetic' }, async function* () { throw upstreamError })) void chunk

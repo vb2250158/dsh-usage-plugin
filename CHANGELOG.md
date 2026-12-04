@@ -1,5 +1,9 @@
 # 更新日志 / Changelog
 
+## 2.0.0-fork.3
+
+- Write each observed usage snapshot once after admitting legacy records, and await the saved ledger before completing the observation.
+
 ## 2.0.0-fork.2
 
 Unload closes API and SSE admission, removes routes and waits for admitted initialization, request, event and persistence work before closing the HTTP dispatcher. Running model streams remain owned by their callers; usage from a stream still running at unload is not recorded by the unloaded plugin.
