@@ -1,5 +1,10 @@
 # 更新日志 / Changelog
 
+## 2.0.0-fork.4 (2026-12-23)
+
+- 插件安装清单新增 DSH 0.4.0-alpha.1、Cordis 4.2.2-alpha.1，保留原版本范围。
+- The plugin manifest now accepts DSH 0.4.0-alpha.1, Cordis 4.2.2-alpha.1. Previous version ranges remain in the manifest.
+
 ## 2.0.0-fork.3
 
 - Write each observed usage snapshot once after admitting legacy records, and await the saved ledger before completing the observation.
