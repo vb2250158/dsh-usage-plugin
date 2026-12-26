@@ -48,7 +48,7 @@ function collectRegistrations(exports) {
     slots,
     locale: { getLocale: () => ({ active: 'en' }), getSnapshot: () => ({ active: 'en', revision: 0 }), subscribe: () => () => {} },
     effect: fn => fn(),
-    // timer / sessions 缺席不影响注册。
+    std: { timer: { interval() { return () => {} } } },
     get(name) { return name === 'slots' ? slots : undefined },
     on() {}
   }
@@ -67,6 +67,7 @@ test('the balance panel registers nothing while its switch is off', async () => 
 
 test('usage pages register without duplicating the host turn-usage action', async () => {
   const exports = await loadClient()
+  assert.ok(exports.inject.includes('std:timer'))
   assert.deepEqual(collectRegistrations(exports), [
     'conversation.view:usage-cost-view',
     'settings.usage-statistics.tab:usage-cost',

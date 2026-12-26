@@ -1,5 +1,10 @@
 # 更新日志 / Changelog
 
+## 2.0.0-fork.6 (2026-12-26)
+
+- Web 客户端的用量轮询使用 Cordis 标准定时器，面向 DSH 0.4.0-alpha.2。
+- Web client usage polling uses the Cordis standard timer service for DSH 0.4.0-alpha.2.
+
 ## 2.0.0-fork.5 (2026-12-23)
 
 - 插件安装清单新增 Cordis 4.2.2-alpha.3，保留原版本范围。

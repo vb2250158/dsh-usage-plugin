@@ -88,6 +88,7 @@ test('language follows the host locale service (system settings), live', async (
   }
   const ctx = {
     locale,
+    std: { timer: { interval() { return () => {} } } },
     slots: { inject: () => {}, register: () => {} },
     effect: fn => fn(),
     get: name => name === 'locale' ? locale : name === 'slots' ? { inject: () => {}, register: () => {} } : undefined,
@@ -118,6 +119,7 @@ test('a stale dsh-usage-lang localStorage value no longer overrides the host loc
   }
   const ctx = {
     locale,
+    std: { timer: { interval() { return () => {} } } },
     slots: { inject: () => {}, register: () => {} },
     effect: fn => fn(),
     get: name => name === 'locale' ? locale : name === 'slots' ? { inject: () => {}, register: () => {} } : undefined,

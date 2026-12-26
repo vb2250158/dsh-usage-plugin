@@ -116,6 +116,8 @@ dsh-usage-plugin is a **usage & cost tracker** plugin in the DeepSeek Harness ec
 
 ## Recommended Installation
 
+Version 2.0.0-fork.6 targets DSH 0.4.0-alpha.2 with the Cordis standard timer service in the Web client.
+
 > Either method works and is equivalent. **We recommend the desktop app** — fully graphical, no command line needed.
 
 ### Option 1 (recommended): One-click via the desktop app
